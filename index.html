@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMPLE VISITING CARD MAKER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4f8f9;
+      --bg-card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #0369a1;
+      --secondary-light: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Hind Siliguri', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography Helpers */
+    .arabic-bismillah {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-bottom: 3px solid #0d9488;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.1rem, 3.6vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: #e0f2fe;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Urgent Notice Banner */
+    .urgent-banner {
+      max-width: 1200px;
+      margin: 12px auto 0 auto;
+      padding: 10px 14px;
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .urgent-badge {
+      background: #d97706;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Navigation Bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1 1 auto;
+      min-width: 96px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      word-break: break-word;
+      text-align: center;
+      transition: opacity 0.15s, background-color 0.15s;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+    .btn-secondary:hover {
+      background: #075985;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Dashboard Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .dash-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .dash-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .dash-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .dash-card:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .dash-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .dash-card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .dash-card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Custom Buttons Row */
+    .custom-buttons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Editor 2-Column Responsive Layout */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .editor-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+      .preview-sticky {
+        position: sticky;
+        top: 14px;
+      }
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: 2px solid #0d9488;
+      border-color: #0d9488;
+    }
+
+    .form-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    /* Design Selector Grid */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .design-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .design-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .design-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .design-item.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .design-swatch {
+      width: 100%;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .design-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       VISITING CARD PREVIEW - ANTI-OVERLAP STRICT ARCHITECTURE
+       ========================================================= */
+    .preview-stage {
+      background: #e2e8f0;
+      padding: 14px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .card-wrapper {
+      width: 100%;
+      max-width: 490px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-side-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* The Physical Card Container (3.5 : 2 ratio, grows safely if needed so text never clips!) */
+    .v-card {
+      width: 100%;
+      min-height: 210px;
+      aspect-ratio: 3.5 / 2;
+      height: auto;
+      border-radius: 12px;
+      padding: clamp(12px, 3.2vw, 22px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      position: relative;
+    }
+
+    /* Top Header Area of Card */
+    .vc-top {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .vc-top.align-center {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .vc-top.align-right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .vc-identity-block {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .vc-avatar-box {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vc-avatar-img {
+      object-fit: cover;
+      border: 2px solid currentColor;
+      display: block;
+    }
+
+    .vc-monogram {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.03em;
+      border: 2px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    .vc-name-en {
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .vc-name-bn {
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .vc-title {
+      font-weight: 600;
+      line-height: 1.3;
+      opacity: 0.92;
+      word-break: break-word;
+    }
+
+    .vc-org {
+      font-weight: 600;
+      line-height: 1.3;
+      opacity: 0.88;
+      word-break: break-word;
+    }
+
+    .vc-divider {
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      opacity: 0.35;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Contact & QR Area of Card */
+    .vc-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .vc-contacts {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vc-contacts.align-center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .vc-contacts.align-right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .vc-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.3;
+      max-width: 100%;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .vc-contact-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .vc-qr-box {
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .vc-qr-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    /* Back Side Layout */
+    .vc-back {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    /* Emoji & Icon Picker Bar */
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .chip-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Saved Cards List */
+    .saved-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .saved-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .saved-card-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      z-index: 9999;
+      max-width: 92vw;
+      text-align: center;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 24px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      word-break: break-word;
+    }
+
+    .app-footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 12mm;
+        display: flex;
+        flex-direction: column;
+        gap: 10mm;
+        align-items: center;
+        background: #ffffff;
+      }
+      .print-card-box {
+        width: 3.5in !important;
+        height: 2in !important;
+        min-height: 2in !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Arabic Bismillah & App Title -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="arabic-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="header-top-row">
+        <div class="brand-title-box">
+          <h1 class="brand-title">SIMPLE VISITING CARD MAKER</h1>
+          <span class="brand-subtitle">সহজ, সুন্দর ও আধুনিক ভিজিটিং কার্ড তৈরির সফটওয়্যার</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-light btn-sm" onclick="shareAppOrCard()">
+            <span>📤</span> <span>Share</span>
+          </button>
+          <button type="button" class="btn btn-light btn-sm" onclick="switchView('editor')">
+            <span>➕</span> <span>নতুন কার্ড</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Urgent Notice Banner (Controlled from Settings) -->
+  <div id="urgentNoticeContainer" class="container" style="padding-bottom: 0;">
+    <div id="urgentBanner" class="urgent-banner">
+      <span class="urgent-badge">জরুরি বিজ্ঞপ্তি</span>
+      <span id="urgentNoticeText">স্বাগতম! আপনার নিজের তথ্য দিয়ে সহজেই প্রফেশনাল ভিজিটিং কার্ড তৈরি ও ডাউনলোড করুন।</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="container">
+
+    <!-- Primary Navigation Bar -->
+    <nav class="nav-bar" aria-label="Main Navigation">
+      <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 Home</button>
+      <button type="button" class="nav-btn" data-view="editor" onclick="switchView('editor')">🪪 কার্ড তৈরি ও এডিট</button>
+      <button type="button" class="nav-btn" data-view="saved" onclick="switchView('saved')">📂 আমার কার্ড (<span id="savedCountBadge">1</span>)</button>
+      <button type="button" class="nav-btn" data-view="qr" onclick="switchView('qr')">📱 QR Code</button>
+      <button type="button" class="nav-btn" data-view="notes" onclick="switchView('notes')">📝 Notes</button>
+      <button type="button" class="nav-btn" data-view="reports" onclick="switchView('reports')">📊 Reports</button>
+      <button type="button" class="nav-btn" data-view="profile" onclick="switchView('profile')">👤 Profile</button>
+      <button type="button" class="nav-btn" data-view="settings" onclick="switchView('settings')">⚙️ Settings</button>
+    </nav>
+
+    <!-- =========================================================
+         VIEW 1: HOME DASHBOARD
+         ========================================================= -->
+    <section id="view-home" class="view-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🏠 Home Dashboard</span>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Offline Ready • 300 DPI Export</span>
+        </div>
+
+        <!-- Custom User Buttons (Added via Settings) -->
+        <div id="customButtonsSection" class="hidden">
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px;">কাস্টম বাটনসমূহ (Custom Buttons):</div>
+          <div id="customButtonsList" class="custom-buttons-wrap"></div>
+        </div>
+
+        <!-- Dashboard Action Cards -->
+        <div class="dash-grid">
+          <button type="button" class="dash-card" onclick="startNewCard()">
+            <div class="dash-icon">➕</div>
+            <div class="dash-card-title">নতুন কার্ড তৈরি করুন</div>
+            <div class="dash-card-desc">একটি একটি করে তথ্য দিয়ে নতুন ভিজিটিং কার্ড তৈরি করুন</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('saved')">
+            <div class="dash-icon">🗂️</div>
+            <div class="dash-card-title">আমার তৈরি কার্ড</div>
+            <div class="dash-card-desc">সংরক্ষিত কার্ড দেখুন, এডিট, ডুপ্লিকেট বা ডিলিট করুন</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('editor'); setEditorTab('design');">
+            <div class="dash-icon">🎨</div>
+            <div class="dash-card-title">ডিজাইন পরিবর্তন</div>
+            <div class="dash-card-desc">১২টি প্রফেশনাল ফ্রন্ট ও ব্যাক ডিজাইন থেকে বাছাই করুন</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('qr')">
+            <div class="dash-icon">🔳</div>
+            <div class="dash-card-title">QR Code তৈরি</div>
+            <div class="dash-card-desc">ওয়েবসাইট, ফোন, ও vCard QR কোড তৈরি ও ডাউনলোড</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('profile')">
+            <div class="dash-icon">👤</div>
+            <div class="dash-card-title">Profile</div>
+            <div class="dash-card-desc">আপনার ব্যক্তিগত তথ্য সংরক্ষণ ও কার্ডে প্রয়োগ করুন</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('notes')">
+            <div class="dash-icon">📝</div>
+            <div class="dash-card-title">Notes</div>
+            <div class="dash-card-desc">জরুরি নোট ও ক্লায়েন্ট তথ্য লিখে রাখুন</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('reports')">
+            <div class="dash-icon">📊</div>
+            <div class="dash-card-title">Reports</div>
+            <div class="dash-card-desc">কার্ড, ডিজাইন ও স্টোরেজ ব্যবহারের রিপোর্ট দেখুন</div>
+          </button>
+
+          <button type="button" class="dash-card" onclick="switchView('settings')">
+            <div class="dash-icon">⚙️</div>
+            <div class="dash-card-title">Settings</div>
+            <div class="dash-card-desc">জরুরি নোটিশ, কাস্টম বাটন ও ব্যাকআপ নিয়ন্ত্রণ করুন</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Preview of Current Active Card on Home -->
+      <div class="panel" style="margin-top: 16px;">
+        <div class="panel-title">
+          <span>🪪 বর্তমান সক্রিয় কার্ড (Active Card Preview)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('editor')">✏️ এডিট ও ডাউনলোড</button>
+          </div>
+        </div>
+        <div id="homeCardPreviewStage" class="preview-stage"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: CARD MAKER & EDITOR
+         ========================================================= -->
+    <section id="view-editor" class="view-section hidden">
+      <div class="editor-layout">
+
+        <!-- LEFT / TOP: SEPARATE CARD PREVIEW & EXPORT SECTION -->
+        <div class="panel preview-sticky">
+          <div class="panel-title">
+            <span>👁️ Live Card Preview</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnSideFront" onclick="setPreviewSide('front')">Front Side</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnSideBack" onclick="setPreviewSide('back')">Back Side</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnSideBoth" onclick="setPreviewSide('both')">Both Sides</button>
+            </div>
+          </div>
+
+          <!-- Rendered Card Container -->
+          <div id="editorPreviewStage" class="preview-stage"></div>
+
+          <!-- Save & Export Actions -->
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-primary" style="flex: 1 1 140px;" onclick="saveCurrentCard()">💾 কার্ড Save করুন</button>
+              <button type="button" class="btn btn-outline" style="flex: 1 1 140px;" onclick="printCards()">🖨️ Print Card</button>
+            </div>
+
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted);">
+              ডাউনলোড (3.5 × 2 inches • 300 DPI):
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportCard('png', 'front')">⬇️ Front PNG</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportCard('png', 'back')">⬇️ Back PNG</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportCard('jpg', 'front')">⬇️ Front JPG</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportCard('jpg', 'back')">⬇️ Back JPG</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportCard('pdf', 'front')">📄 Front PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportCard('pdf', 'back')">📄 Back PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" style="grid-column: 1 / -1;" onclick="exportCard('pdf', 'both')">📑 Both Sides PDF (3.5×2 in)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT / BOTTOM: STEP-BY-STEP FORM & SIMPLE EDITOR CONTROLS -->
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+            <button type="button" class="btn btn-primary btn-sm editor-tab-btn" data-tab="info" onclick="setEditorTab('info')">১. তথ্য দিন</button>
+            <button type="button" class="btn btn-outline btn-sm editor-tab-btn" data-tab="design" onclick="setEditorTab('design')">২. ১২টি ডিজাইন</button>
+            <button type="button" class="btn btn-outline btn-sm editor-tab-btn" data-tab="media" onclick="setEditorTab('media')">৩. ছবি, লোগো ও আইকন</button>
+            <button type="button" class="btn btn-outline btn-sm editor-tab-btn" data-tab="style" onclick="setEditorTab('style')">৪. রং, ফন্ট ও QR</button>
+          </div>
+
+          <!-- TAB 1: CARD INFORMATION FORM -->
+          <div id="ed-tab-info" class="editor-tab-content" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+              <span style="font-size: 0.9rem; color: var(--text-muted);">সব তথ্য ঐচ্ছিক। যে তথ্য লিখবেন শুধু সেটিই কার্ডে দেখাবে।</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadSampleSalman()">নমুনা তথ্য (Salman Farshi)</button>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="inpNameEn">নাম (English Name)</label>
+                <input type="text" id="inpNameEn" class="form-input" placeholder="e.g. Salman Farshi" oninput="updateCardField('nameEn', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpNameBn">বাংলা নাম (Bangla Name)</label>
+                <input type="text" id="inpNameBn" class="form-input" placeholder="যেমন: সালমান ফারসী" oninput="updateCardField('nameBn', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpTitle">পদবি বা পরিচয় (Title / Identity)</label>
+                <input type="text" id="inpTitle" class="form-input" placeholder="e.g. Alim Student | Hafiz-e-Quran" oninput="updateCardField('title', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpOrg">প্রতিষ্ঠানের নাম (Organization)</label>
+                <input type="text" id="inpOrg" class="form-input" placeholder="প্রতিষ্ঠানের নাম লিখুন" oninput="updateCardField('org', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpPhone">মোবাইল নম্বর (Mobile Number)</label>
+                <input type="text" id="inpPhone" class="form-input" placeholder="+8801XXXXXXXXX" oninput="updateCardField('phone', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpWhatsapp">WhatsApp নম্বর</label>
+                <input type="text" id="inpWhatsapp" class="form-input" placeholder="+8801XXXXXXXXX" oninput="updateCardField('whatsapp', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpEmail">ইমেইল (Email)</label>
+                <input type="email" id="inpEmail" class="form-input" placeholder="name@example.com" oninput="updateCardField('email', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpWebsite">ওয়েবসাইট (Website)</label>
+                <input type="text" id="inpWebsite" class="form-input" placeholder="https://salmanfarshi1630.github.io/" oninput="updateCardField('website', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpAddress">ঠিকানা / দেশ (Address / Country)</label>
+                <input type="text" id="inpAddress" class="form-input" placeholder="e.g. Bangladesh" oninput="updateCardField('address', this.value)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpFacebook">Facebook</label>
+                <input type="text" id="inpFacebook" class="form-input" placeholder="facebook.com/username" oninput="updateCardField('facebook', this.value)" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpExtra">অন্যান্য তথ্য / Back Side বিবরণ (Extra Info)</label>
+              <textarea id="inpExtra" class="form-textarea" placeholder="অতিরিক্ত তথ্য, সেবা বা ব্যাক সাইডের বার্তা লিখুন..." oninput="updateCardField('extra', this.value)"></textarea>
+            </div>
+
+            <!-- Quick Emoji Adder -->
+            <div class="form-group">
+              <label class="form-label">Emoji যুক্ত করুন (ক্লিক করলে অন্যান্য তথ্যে যুক্ত হবে):</label>
+              <div class="chip-list" id="emojiPickerList"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 12 DESIGNS -->
+          <div id="ed-tab-design" class="editor-tab-content hidden" style="display: flex; flex-direction: column; gap: 12px;">
+            <p style="font-size: 0.9rem; color: var(--text-muted);">যেকোনো একটি ডিজাইনে ক্লিক করলেই Front ও Back উভয় পাশে প্রয়োগ হবে:</p>
+            <div id="designSelectorGrid" class="design-grid"></div>
+          </div>
+
+          <!-- TAB 3: PHOTO, LOGO & ICON LIBRARY -->
+          <div id="ed-tab-media" class="editor-tab-content hidden" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label">নিজের ছবি আপলোড করুন (Personal Photo):</label>
+              <input type="file" id="inpPhotoFile" accept="image/*" class="form-input" onchange="handleImageUpload(event, 'photo')" />
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('photoShape', 'circle')">⭕ গোলাকার (Circle)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('photoShape', 'square')">🔲 বর্গাকার (Square)</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeMedia('photo')">🗑️ ছবি Remove</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpPhotoSize">ছবি / লোগো সাইজ: <span id="lblPhotoSize">56</span>px</label>
+              <input type="range" id="inpPhotoSize" min="40" max="96" value="56" oninput="updateCardStyle('photoSize', Number(this.value)); document.getElementById('lblPhotoSize').textContent=this.value;" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">প্রতিষ্ঠানের Logo আপলোড করুন (Back Side / Header):</label>
+              <input type="file" id="inpLogoFile" accept="image/*" class="form-input" onchange="handleImageUpload(event, 'logo')" />
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('showMonogram', !state.currentCard.style.showMonogram)">🔤 SF Monogram চালু/বন্ধ</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeMedia('logo')">🗑️ Logo Remove</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">সাধারণ Icon Library (কার্ডের তথ্যের পাশে আইকন দেখান):</label>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('showIcons', true)">✅ আইকন দেখান</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('showIcons', false)">🚫 আইকন লুকান</button>
+              </div>
+              <div class="chip-list" style="margin-top: 8px;" id="iconLibraryPreview"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SIMPLE STYLE & QR CONTROLS -->
+          <div id="ed-tab-style" class="editor-tab-content hidden" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="inpNameColor">নামের রং (Name Color)</label>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <input type="color" id="inpNameColor" value="#0f766e" style="width: 52px; height: 44px; border: 1px solid #cbd5e1; border-radius: 8px;" oninput="updateCardStyle('nameColor', this.value)" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('nameColor', '')">ডিফল্ট রং</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inpBgColor">Background রং পরিবর্তন</label>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <input type="color" id="inpBgColor" value="#ffffff" style="width: 52px; height: 44px; border: 1px solid #cbd5e1; border-radius: 8px;" oninput="updateCardStyle('customBg', this.value)" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('customBg', '')">ডিজাইন ব্যাকগ্রাউন্ড</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpFontScale">লেখার সাইজ (Text Size): <span id="lblFontScale">100</span>%</label>
+              <input type="range" id="inpFontScale" min="85" max="115" value="100" oninput="updateCardStyle('fontScale', Number(this.value)); document.getElementById('lblFontScale').textContent=this.value;" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpFontFamily">Font পরিবর্তন করুন</label>
+              <select id="inpFontFamily" class="form-select" onchange="updateCardStyle('fontFamily', this.value)">
+                <option value="'Hind Siliguri', 'Inter', sans-serif">Hind Siliguri & Inter (আধুনিক বাংলা + ইংরেজি)</option>
+                <option value="'Inter', 'Hind Siliguri', sans-serif">Inter Clean Sans</option>
+                <option value="'Merriweather', 'Hind Siliguri', serif">Classic Serif (অভিজাত)</option>
+                <option value="'JetBrains Mono', 'Hind Siliguri', monospace">Monospace (টেকনিক্যাল)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alignment পরিবর্তন করুন</label>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('align', 'left')">⬅️ বামে (Left)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('align', 'center')">↔️ মাঝে (Center)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateCardStyle('align', 'right')">➡️ ডানে (Right)</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">কার্ডে QR Code সেটিংস:</label>
+              <div class="form-grid form-grid-2">
+                <select id="inpCardQrPlacement" class="form-select" onchange="updateCardStyle('qrPlacement', this.value)">
+                  <option value="front">Front Side-এ QR দেখান</option>
+                  <option value="back">Back Side-এ QR দেখান</option>
+                  <option value="both">উভয় পাশে QR দেখান</option>
+                  <option value="none">QR লুকান</option>
+                </select>
+                <select id="inpCardQrType" class="form-select" onchange="updateCardStyle('qrType', this.value)">
+                  <option value="auto">Auto (Website / vCard)</option>
+                  <option value="website">ওয়েবসাইট QR</option>
+                  <option value="phone">ফোন নম্বর QR</option>
+                  <option value="contact">Contact Info QR</option>
+                  <option value="vcard">vCard QR</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: SAVED CARDS
+         ========================================================= -->
+    <section id="view-saved" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>📂 আমার তৈরি কার্ডসমূহ (Saved Cards)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="startNewCard()">➕ নতুন কার্ড</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">⬇️ Backup JSON</button>
+            <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+              ⬆️ Restore JSON
+              <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+        </div>
+        <div id="savedCardsGrid" class="saved-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: STANDALONE QR CODE GENERATOR
+         ========================================================= -->
+    <section id="view-qr" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>📱 Automatic QR Code Generator (100% Offline & Scannable)</span>
+        </div>
+
+        <div class="editor-layout">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="qrGenType">QR Code এর ধরন নির্বাচন করুন:</label>
+              <select id="qrGenType" class="form-select" onchange="syncQrGeneratorInputs()">
+                <option value="website">১. ওয়েবসাইটের QR Code (Website URL)</option>
+                <option value="phone">২. ফোন নম্বরের QR Code (Phone Call)</option>
+                <option value="contact">৩. Contact Information QR Code (Text Summary)</option>
+                <option value="vcard">৪. vCard QR Code (সরাসরি ফোনে সেভ হবে)</option>
+              </select>
+            </div>
+
+            <div id="qrFieldsContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="qrFgColor">QR রং (Foreground)</label>
+                <input type="color" id="qrFgColor" value="#0f172a" style="width: 60px; height: 44px; border-radius: 8px;" oninput="renderStandaloneQR()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qrBgColor">Background রং</label>
+                <input type="color" id="qrBgColor" value="#ffffff" style="width: 60px; height: 44px; border-radius: 8px;" oninput="renderStandaloneQR()" />
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillQrFromActiveCard()">🪪 বর্তমান কার্ডের তথ্য আনুন</button>
+              <button type="button" class="btn btn-primary" onclick="downloadStandaloneQR()">⬇️ QR Code Download PNG</button>
+            </div>
+          </div>
+
+          <div class="preview-stage">
+            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+              <canvas id="standaloneQrCanvas" width="260" height="260" style="max-width: 100%; height: auto; display: block;"></canvas>
+              <div id="qrPayloadPreview" style="font-size: 0.8rem; color: var(--text-muted); max-width: 260px; word-break: break-word; text-align: center;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: NOTES
+         ========================================================= -->
+    <section id="view-notes" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>📝 ব্যক্তিগত ও ক্লায়েন্ট Notes</span>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="noteTitleInput">নোটের শিরোনাম (Title)</label>
+            <input type="text" id="noteTitleInput" class="form-input" placeholder="যেমন: প্রিন্টিং প্রেসের ঠিকানা বা ক্লায়েন্ট তথ্য" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="noteSearchInput">নোট খুঁজুন (Search)</label>
+            <input type="text" id="noteSearchInput" class="form-input" placeholder="নোট সার্চ করুন..." oninput="renderNotes()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="noteBodyInput">বিস্তারিত নোট লিখুন</label>
+          <textarea id="noteBodyInput" class="form-textarea" placeholder="আপনার প্রয়োজনীয় নোট এখানে লিখুন..."></textarea>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" onclick="addNote()">➕ নোট সংরক্ষণ করুন</button>
+        </div>
+        <div id="notesListContainer" class="saved-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: REPORTS
+         ========================================================= -->
+    <section id="view-reports" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>📊 সার্বিক রিপোর্ট (Reports & Summary)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="renderReports()">🔄 রিফ্রেশ</button>
+        </div>
+        <div id="reportsStatsGrid" class="dash-grid"></div>
+        <div id="reportsDetailsBox" style="background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 7: PROFILE
+         ========================================================= -->
+    <section id="view-profile" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>👤 আমার প্রোফাইল (My Profile)</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyProfileToCard()">🪪 প্রোফাইল দিয়ে কার্ড তৈরি করুন</button>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">আপনার স্থায়ী প্রোফাইল তথ্য সংরক্ষণ করুন। যেকোনো সময় এক ক্লিকে নতুন কার্ডে ব্যবহার করতে পারবেন।</p>
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label">English Name</label>
+            <input type="text" id="profNameEn" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">বাংলা নাম</label>
+            <input type="text" id="profNameBn" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">পদবি / পরিচয়</label>
+            <input type="text" id="profTitle" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">প্রতিষ্ঠান</label>
+            <input type="text" id="profOrg" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">মোবাইল নম্বর</label>
+            <input type="text" id="profPhone" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp</label>
+            <input type="text" id="profWhatsapp" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ইমেইল</label>
+            <input type="email" id="profEmail" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ওয়েবসাইট</label>
+            <input type="text" id="profWebsite" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">দেশ / ঠিকানা</label>
+            <input type="text" id="profAddress" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Facebook</label>
+            <input type="text" id="profFacebook" class="form-input" />
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-primary" onclick="saveProfile()">💾 প্রোফাইল সেভ করুন</button>
+          <button type="button" class="btn btn-secondary" onclick="applyProfileToCard()">✨ কার্ডে তথ্য বসান</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 8: SETTINGS
+         ========================================================= -->
+    <section id="view-settings" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>⚙️ অ্যাপ সেটিংস (Settings)</span>
+        </div>
+
+        <!-- 1. Urgent Notice Controller -->
+        <div style="border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="font-weight: 700; color: var(--primary-dark);">📢 Home Urgent Notice নিয়ন্ত্রণ</div>
+          <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer;">
+            <input type="checkbox" id="setUrgentEnabled" style="width: 20px; height: 20px;" onchange="saveSettingsFromUI()" />
+            <span>Home পেজে জরুরি নোটিশ দেখান</span>
+          </label>
+          <div class="form-group">
+            <label class="form-label" for="setUrgentText">জরুরি নোটিশের লেখা:</label>
+            <input type="text" id="setUrgentText" class="form-input" oninput="saveSettingsFromUI()" />
+          </div>
+        </div>
+
+        <!-- 2. Custom Button Creator -->
+        <div style="border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="font-weight: 700; color: var(--primary-dark);">🔘 নতুন Custom Button তৈরি করুন (Home Dashboard-এ দেখাবে)</div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="customBtnLabel">বাটনের নাম (Button Label)</label>
+              <input type="text" id="customBtnLabel" class="form-input" placeholder="যেমন: আমার ওয়েবসাইট" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customBtnUrl">লিংক (URL) বা ফোন (tel:...)</label>
+              <input type="text" id="customBtnUrl" class="form-input" placeholder="https://salmanfarshi1630.github.io/" />
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addCustomButton()">➕ Custom Button যোগ করুন</button>
+          </div>
+          <div id="settingsCustomBtnList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <!-- 3. Backup, Restore & Reset -->
+        <div style="border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="font-weight: 700; color: var(--primary-dark);">💾 ডাটা Backup ও Restore</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="exportBackupJSON()">⬇️ সম্পূর্ণ Backup ডাউনলোড (JSON)</button>
+            <label class="btn btn-outline" style="cursor: pointer;">
+              ⬆️ Backup ফাইল Restore করুন
+              <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+            </label>
+            <button type="button" class="btn btn-danger" onclick="resetToFactorySample()">🔄 ডিফল্ট নমুনা কার্ডে রিসেট</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden Print Container -->
+  <div id="printArea" class="hidden"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div><strong>SIMPLE VISITING CARD MAKER</strong> — সহজ, সুন্দর ও অফলাইন-সক্ষম ভিজিটিং কার্ড সফটওয়্যার</div>
+    <div>Developer & Website: <a href="https://salmanfarshi1630.github.io/" target="_blank" rel="noopener noreferrer">https://salmanfarshi1630.github.io/</a></div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. PURE-JS OFFLINE QR CODE GENERATOR (BYTE MODE, VERSIONS 1-10, ECC-L)
+       Generates real, 100% scannable QR codes on Canvas without external CDNs.
+       ========================================================================= */
+    const MiniQR = (function () {
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGenPoly(nsym) {
+        let g = [1];
+        for (let i = 0; i < nsym; i++) {
+          const next = new Array(g.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < g.length; j++) {
+            next[j] ^= g[j];
+            next[j + 1] ^= gfMul(g[j], factor);
+          }
+          g = next;
+        }
+        return g;
+      }
+
+      function rsEncode(data, nsym) {
+        const gen = rsGenPoly(nsym);
+        const res = new Uint8Array(data.length + nsym);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 1; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Version specs for Error Correction Level L (total codewords, ecc per block, blocks)
+      const VERSIONS = [
+        null,
+        { v: 1, size: 21, total: 26, data: 19, ecc: 7, blocks: [[1, 19]], align: [] },
+        { v: 2, size: 25, total: 44, data: 34, ecc: 10, blocks: [[1, 34]], align: [6, 18] },
+        { v: 3, size: 29, total: 70, data: 55, ecc: 15, blocks: [[1, 55]], align: [6, 22] },
+        { v: 4, size: 33, total: 100, data: 80, ecc: 20, blocks: [[1, 80]], align: [6, 26] },
+        { v: 5, size: 37, total: 134, data: 108, ecc: 26, blocks: [[1, 108]], align: [6, 30] },
+        { v: 6, size: 41, total: 172, data: 136, ecc: 18, blocks: [[2, 68]], align: [6, 34] },
+        { v: 7, size: 45, total: 196, data: 156, ecc: 20, blocks: [[2, 78]], align: [6, 22, 38] },
+        { v: 8, size: 49, total: 242, data: 194, ecc: 24, blocks: [[2, 97]], align: [6, 24, 42] },
+        { v: 9, size: 53, total: 292, data: 232, ecc: 30, blocks: [[2, 116]], align: [6, 26, 46] },
+        { v: 10, size: 57, total: 346, data: 274, ecc: 18, blocks: [[2, 68], [2, 69]], align: [6, 28, 50] }
+      ];
+
+      function utf8Bytes(str) {
+        return new TextEncoder().encode(str);
+      }
+
+      function generateMatrix(text) {
+        let bytes = utf8Bytes(text || "https://salmanfarshi1630.github.io/");
+        if (bytes.length > 270) bytes = bytes.slice(0, 270);
+
+        let spec = VERSIONS[10];
+        for (let v = 1; v <= 10; v++) {
+          const overhead = v <= 9 ? 2 : 3;
+          if (bytes.length + overhead <= VERSIONS[v].data) {
+            spec = VERSIONS[v];
+            break;
+          }
+        }
+
+        // Bit buffer
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, spec.v <= 9 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        pushBits(0, Math.min(4, spec.data * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          dataCW.push(byte);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCW.length < spec.data) {
+          dataCW.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        // Split into blocks & compute ECC
+        const dataBlocks = [];
+        const eccBlocks = [];
+        let offset = 0;
+        for (const [count, len] of spec.blocks) {
+          for (let b = 0; b < count; b++) {
+            const slice = dataCW.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(slice);
+            eccBlocks.push(Array.from(rsEncode(slice, spec.ecc)));
+          }
+        }
+
+        const interleaved = [];
+        const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const blk of dataBlocks) if (i < blk.length) interleaved.push(blk[i]);
+        }
+        for (let i = 0; i < spec.ecc; i++) {
+          for (const blk of eccBlocks) if (i < blk.length) interleaved.push(blk[i]);
+        }
+
+        const N = spec.size;
+        const grid = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+        const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
+
+        function setFunc(r, c, val) {
+          if (r >= 0 && r < N && c >= 0 && c < N) {
+            grid[r][c] = val ? 1 : 0;
+            isFunc[r][c] = 1;
+          }
+        }
+
+        function drawFinder(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setFunc(r + dr, c + dc, dark ? 1 : 0);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, N - 7);
+        drawFinder(N - 7, 0);
+
+        // Alignment patterns
+        const coords = spec.align;
+        for (let i = 0; i < coords.length; i++) {
+          for (let j = 0; j < coords.length; j++) {
+            const r = coords[i], c = coords[j];
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                setFunc(r + dr, c + dc, dark ? 1 : 0);
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < N - 8; i++) {
+          setFunc(6, i, i % 2 === 0 ? 1 : 0);
+          setFunc(i, 6, i % 2 === 0 ? 1 : 0);
+        }
+
+        // Dark module & reserve format info
+        setFunc(N - 8, 8, 1);
+        for (let i = 0; i < 9; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, 0);
+          if (!isFunc[i][8]) setFunc(i, 8, 0);
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, N - 1 - i, 0);
+          setFunc(N - 1 - i, 8, 0);
+        }
+
+        // Place data bits (mask 0: (r + c) % 2 === 0)
+        const allBits = [];
+        for (const cw of interleaved) {
+          for (let b = 7; b >= 0; b--) allBits.push((cw >>> b) & 1);
+        }
+
+        let bitIdx = 0;
+        let dir = -1;
+        for (let right = N - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < N; step++) {
+            const r = dir === -1 ? N - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!isFunc[r][c]) {
+                let bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                if ((r + c) % 2 === 0) bit ^= 1; // Mask pattern 0
+                grid[r][c] = bit;
+              }
+            }
+          }
+          dir = -dir;
+        }
+
+        // Format info for ECC-L (01) + Mask 0 (000) -> 15-bit BCH: 0x77c4
+        const fmt = 0x77c4;
+        for (let i = 0; i < 15; i++) {
+          const bit = (fmt >>> i) & 1;
+          if (i < 6) grid[i][8] = bit;
+          else if (i < 8) grid[i + 1][8] = bit;
+          else grid[N - 15 + i][8] = bit;
+
+          if (i < 8) grid[8][N - 1 - i] = bit;
+          else if (i < 9) grid[8][15 - i] = bit;
+          else grid[8][14 - i] = bit;
+        }
+
+        return grid;
+      }
+
+      function drawToCanvas(canvas, text, fg = "#0f172a", bg = "#ffffff") {
+        const matrix = generateMatrix(text);
+        const n = matrix.length;
+        const quiet = 2;
+        const total = n + quiet * 2;
+        const ctx = canvas.getContext("2d");
+        const size = canvas.width;
+        const cell = size / total;
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = fg;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (matrix[r][c] === 1) {
+              ctx.fillRect(
+                Math.floor((c + quiet) * cell),
+                Math.floor((r + quiet) * cell),
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    /* =========================================================================
+       2. PURE-JS EXACT 3.5 x 2 INCH (300 DPI) PDF GENERATOR
+       Constructs a valid binary PDF 1.4 file embedding JPEG images at exact
+       252 x 144 points (3.5 x 2 inches) so printing & PDF readers preserve size.
+       ========================================================================= */
+    function buildCardPDFBlob(jpegDataUrls) {
+      const pageW = 252; // 3.5 inches * 72 pt/in
+      const pageH = 144; // 2.0 inches * 72 pt/in
+
+      function base64ToBytes(dataUrl) {
+        const b64 = dataUrl.split(",")[1];
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      const chunks = [];
+      const offsets = [0];
+      let byteLength = 0;
+      const enc = new TextEncoder();
+
+      function writeStr(str) {
+        const b = enc.encode(str);
+        chunks.push(b);
+        byteLength += b.length;
+      }
+
+      function writeBytes(u8) {
+        chunks.push(u8);
+        byteLength += u8.length;
+      }
+
+      function startObj(id) {
+        offsets[id] = byteLength;
+        writeStr(`${id} 0 obj\n`);
+      }
+
+      writeStr("%PDF-1.4\n");
+
+      // Object 1: Catalog
+      startObj(1);
+      writeStr("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      // Object 2: Pages
+      const pageIds = [];
+      for (let i = 0; i < jpegDataUrls.length; i++) {
+        pageIds.push(3 + i * 3);
+      }
+      startObj(2);
+      writeStr(`<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>\nendobj\n`);
+
+      // Each page gets 3 objects: Page, Content Stream, Image XObject
+      jpegDataUrls.forEach((url, idx) => {
+        const imgBytes = base64ToBytes(url);
+        const pageObjId = 3 + idx * 3;
+        const contentObjId = pageObjId + 1;
+        const imgObjId = pageObjId + 2;
+
+        startObj(pageObjId);
+        writeStr(
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+          `/Resources << /XObject << /Im${idx} ${imgObjId} 0 R >> >> ` +
+          `/Contents ${contentObjId} 0 R >>\nendobj\n`
+        );
+
+        const streamStr = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im${idx} Do\nQ\n`;
+        startObj(contentObjId);
+        writeStr(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
+
+        startObj(imgObjId);
+        writeStr(
+          `<< /Type /XObject /Subtype /Image /Width 1050 /Height 600 ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`
+        );
+        writeBytes(imgBytes);
+        writeStr("\nendstream\nendobj\n");
+      });
+
+      const xrefOffset = byteLength;
+      const totalObjs = 2 + jpegDataUrls.length * 3;
+      writeStr(`xref\n0 ${totalObjs + 1}\n`);
+      writeStr("0000000000 65535 f \n");
+      for (let i = 1; i <= totalObjs; i++) {
+        const off = String(offsets[i]).padStart(10, "0");
+        writeStr(`${off} 00000 n \n`);
+      }
+
+      writeStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    /* =========================================================================
+       3. 12 PROFESSIONAL CARD DESIGNS (FRONT & BACK)
+       ========================================================================= */
+    const CARD_DESIGNS = [
+      {
+        id: "classic-white",
+        name: "১. Classic White",
+        bg: "#ffffff",
+        text: "#0f172a",
+        accent: "#0f766e",
+        muted: "#334155",
+        border: "#0f766e",
+        backBg: "#f0fdfa",
+        backText: "#0f172a",
+        swatch: "linear-gradient(135deg, #ffffff 60%, #0f766e 60%)"
+      },
+      {
+        id: "black-gold",
+        name: "২. Black Gold",
+        bg: "#111827",
+        text: "#f8fafc",
+        accent: "#eab308",
+        muted: "#e2e8f0",
+        border: "#eab308",
+        backBg: "#090d16",
+        backText: "#fef08a",
+        swatch: "linear-gradient(135deg, #111827 60%, #eab308 60%)"
+      },
+      {
+        id: "corporate-blue",
+        name: "৩. Corporate Blue",
+        bg: "#f0f9ff",
+        text: "#0c4a6e",
+        accent: "#0369a1",
+        muted: "#1e3a8a",
+        border: "#0284c7",
+        backBg: "#0369a1",
+        backText: "#ffffff",
+        swatch: "linear-gradient(135deg, #f0f9ff 55%, #0369a1 55%)"
+      },
+      {
+        id: "modern-green",
+        name: "৪. Modern Green",
+        bg: "#ecfdf5",
+        text: "#064e3b",
+        accent: "#059669",
+        muted: "#065f46",
+        border: "#10b981",
+        backBg: "#047857",
+        backText: "#ffffff",
+        swatch: "linear-gradient(135deg, #ecfdf5 55%, #059669 55%)"
+      },
+      {
+        id: "minimal-white",
+        name: "৫. Minimal White",
+        bg: "#ffffff",
+        text: "#18181b",
+        accent: "#0284c7",
+        muted: "#52525b",
+        border: "#cbd5e1",
+        backBg: "#f8fafc",
+        backText: "#18181b",
+        swatch: "linear-gradient(135deg, #ffffff 75%, #cbd5e1 75%)"
+      },
+      {
+        id: "navy-blue",
+        name: "৬. Navy Blue",
+        bg: "#0f172a",
+        text: "#ffffff",
+        accent: "#38bdf8",
+        muted: "#cbd5e1",
+        border: "#38bdf8",
+        backBg: "#1e293b",
+        backText: "#f8fafc",
+        swatch: "linear-gradient(135deg, #0f172a 60%, #38bdf8 60%)"
+      },
+      {
+        id: "elegant-black",
+        name: "৭. Elegant Black",
+        bg: "#09090b",
+        text: "#fafafa",
+        accent: "#2dd4bf",
+        muted: "#d4d4d8",
+        border: "#3f3f46",
+        backBg: "#18181b",
+        backText: "#fafafa",
+        swatch: "linear-gradient(135deg, #09090b 65%, #2dd4bf 65%)"
+      },
+      {
+        id: "soft-gradient",
+        name: "৮. Soft Gradient",
+        bg: "#ecfeff",
+        text: "#0f172a",
+        accent: "#0d9488",
+        muted: "#334155",
+        border: "#5eead4",
+        backBg: "#f0fdf4",
+        backText: "#0f172a",
+        swatch: "linear-gradient(135deg, #ecfeff 0%, #dcfce7 100%)"
+      },
+      {
+        id: "professional-gray",
+        name: "৯. Professional Gray",
+        bg: "#f1f5f9",
+        text: "#0f172a",
+        accent: "#1e40af",
+        muted: "#334155",
+        border: "#94a3b8",
+        backBg: "#334155",
+        backText: "#f8fafc",
+        swatch: "linear-gradient(135deg, #f1f5f9 55%, #334155 55%)"
+      },
+      {
+        id: "creative-color",
+        name: "১০. Creative Color",
+        bg: "#fffbeb",
+        text: "#1e293b",
+        accent: "#0f766e",
+        muted: "#334155",
+        border: "#f59e0b",
+        backBg: "#0f766e",
+        backText: "#ffffff",
+        swatch: "linear-gradient(135deg, #fffbeb 50%, #0f766e 50%)"
+      },
+      {
+        id: "islamic-green",
+        name: "১১. Islamic Green",
+        bg: "#064e3b",
+        text: "#ffffff",
+        accent: "#fcd34d",
+        muted: "#d1fae5",
+        border: "#fcd34d",
+        backBg: "#022c22",
+        backText: "#fef3c7",
+        swatch: "linear-gradient(135deg, #064e3b 65%, #fcd34d 65%)"
+      },
+      {
+        id: "personal-profile",
+        name: "১২. Personal Profile",
+        bg: "#ffffff",
+        text: "#0f172a",
+        accent: "#0369a1",
+        muted: "#334155",
+        border: "#0369a1",
+        backBg: "#e0f2fe",
+        backText: "#0c4a6e",
+        swatch: "linear-gradient(135deg, #ffffff 50%, #e0f2fe 50%)"
+      }
+    ];
+
+    const EMOJIS = ["🕌", "📖", "🎓", "💼", "📱", "🌐", "📍", "⭐", "🌙", "✨", "🤝", "🏆"];
+
+    const SVG_ICONS = {
+      phone: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      whatsapp: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+      email: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      website: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+      address: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      facebook: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`
+    };
+
+    /* =========================================================================
+       4. APPLICATION STATE & SALMAN FARSHI DEFAULT SAMPLE
+       ========================================================================= */
+    const STORAGE_KEY = "svcm_app_state_v1";
+
+    function createDefaultSalmanCard() {
+      return {
+        id: "card_salman_default",
+        nameEn: "Salman Farshi",
+        nameBn: "সালমান ফারসী",
+        title: "Alim Student | Hafiz-e-Quran",
+        org: "",
+        phone: "",
+        whatsapp: "",
+        email: "",
+        website: "https://salmanfarshi1630.github.io/",
+        address: "Bangladesh",
+        facebook: "",
+        extra: "",
+        designId: "classic-white",
+        photo: "",
+        logo: "",
+        style: {
+          nameColor: "",
+          customBg: "",
+          fontScale: 100,
+          fontFamily: "'Hind Siliguri', 'Inter', sans-serif",
+          align: "left",
+          photoShape: "circle",
+          photoSize: 56,
+          showMonogram: true,
+          showIcons: true,
+          qrPlacement: "front",
+          qrType: "auto"
+        },
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    let state = {
+      currentCard: createDefaultSalmanCard(),
+      savedCards: [],
+      notes: [],
+      profile: {
+        nameEn: "Salman Farshi",
+        nameBn: "সালমান ফারসী",
+        title: "Alim Student | Hafiz-e-Quran",
+        org: "",
+        phone: "",
+        whatsapp: "",
+        email: "",
+        website: "https://salmanfarshi1630.github.io/",
+        address: "Bangladesh",
+        facebook: ""
+      },
+      settings: {
+        urgentEnabled: true,
+        urgentText: "স্বাগতম! আপনার নিজের তথ্য দিয়ে সহজেই প্রফেশনাল ভিজিটিং কার্ড তৈরি ও ডাউনলোড করুন।",
+        customButtons: [
+          { id: "cb_1", label: "🌐 আমার ওয়েবসাইট", url: "https://salmanfarshi1630.github.io/" }
+        ]
+      },
+      previewSide: "both"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            currentCard: {
+              ...createDefaultSalmanCard(),
+              ...(parsed.currentCard || {}),
+              style: {
+                ...createDefaultSalmanCard().style,
+                ...((parsed.currentCard && parsed.currentCard.style) || {})
+              }
+            }
+          };
+        }
+        if (!state.savedCards || state.savedCards.length === 0) {
+          state.savedCards = [JSON.parse(JSON.stringify(state.currentCard))];
+          persistState();
+        }
+      } catch (e) {
+        console.error("Storage load error:", e);
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById("savedCountBadge").textContent = state.savedCards.length;
+      } catch (e) {
+        showToast("⚠️ স্টোরেজ পূর্ণ হয়ে গেছে! পুরনো ছবি বা কার্ড কমান।");
+      }
+    }
+
+    /* =========================================================================
+       5. NAVIGATION & UI HELPERS
+       ========================================================================= */
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      if (viewName === "home") renderAllPreviews();
+      if (viewName === "editor") {
+        syncFormWithCurrentCard();
+        renderAllPreviews();
+      }
+      if (viewName === "saved") renderSavedCards();
+      if (viewName === "qr") {
+        syncQrGeneratorInputs();
+        renderStandaloneQR();
+      }
+      if (viewName === "notes") renderNotes();
+      if (viewName === "reports") renderReports();
+      if (viewName === "profile") loadProfileToUI();
+      if (viewName === "settings") loadSettingsToUI();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setEditorTab(tabName) {
+      document.querySelectorAll(".editor-tab-content").forEach(el => el.classList.add("hidden"));
+      document.getElementById("ed-tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".editor-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle("btn-primary", isActive);
+        btn.classList.toggle("btn-outline", !isActive);
+      });
+    }
+
+    function setPreviewSide(side) {
+      state.previewSide = side;
+      ["front", "back", "both"].forEach(s => {
+        const btn = document.getElementById("btnSide" + s.charAt(0).toUpperCase() + s.slice(1));
+        if (btn) {
+          btn.classList.toggle("btn-primary", s === side);
+          btn.classList.toggle("btn-outline", s !== side);
+        }
+      });
+      renderAllPreviews();
+    }
+
+    /* =========================================================================
+       6. CARD DATA & AUTO-SIZING ANTI-OVERLAP RENDERER
+       ========================================================================= */
+    function getDesign(id) {
+      return CARD_DESIGNS.find(d => d.id === id) || CARD_DESIGNS[0];
+    }
+
+    function computeQRPayload(card, forcedType) {
+      const type = forcedType || card.style.qrType || "auto";
+      const cleanWeb = (card.website || "").trim();
+      const cleanPhone = (card.phone || card.whatsapp || "").trim();
+
+      if (type === "website" && cleanWeb) return cleanWeb;
+      if (type === "phone" && cleanPhone) return "tel:" + cleanPhone;
+      if (type === "vcard") {
+        const lines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `FN:${card.nameEn || card.nameBn || "Contact"}`,
+          card.org ? `ORG:${card.org}` : "",
+          card.title ? `TITLE:${card.title}` : "",
+          cleanPhone ? `TEL:${cleanPhone}` : "",
+          card.email ? `EMAIL:${card.email}` : "",
+          cleanWeb ? `URL:${cleanWeb}` : "",
+          card.address ? `ADR:;;${card.address};;;;` : "",
+          "END:VCARD"
+        ].filter(Boolean);
+        return lines.join("\n");
+      }
+      if (type === "contact") {
+        const parts = [
+          card.nameEn,
+          card.nameBn,
+          card.title,
+          card.org,
+          cleanPhone ? `Tel: ${cleanPhone}` : "",
+          card.email ? `Email: ${card.email}` : "",
+          cleanWeb,
+          card.address
+        ].filter(Boolean);
+        return parts.join(" | ") || "https://salmanfarshi1630.github.io/";
+      }
+
+      // Auto mode: prefer website if present, else vCard
+      if (cleanWeb) return cleanWeb;
+      return computeQRPayload(card, "vcard");
+    }
+
+    function getInitials(card) {
+      const src = (card.nameEn || card.nameBn || "SF").trim();
+      const words = src.split(/\s+/).filter(Boolean);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return src.slice(0, 2).toUpperCase();
+    }
+
+    function calcDynamicFontSize(text, basePx, scalePct, minPx) {
+      const len = (text || "").length;
+      let factor = 1;
+      if (len > 36) factor = 0.72;
+      else if (len > 26) factor = 0.82;
+      else if (len > 18) factor = 0.90;
+      const computed = basePx * factor * (scalePct / 100);
+      return Math.max(minPx, Math.round(computed * 10) / 10);
+    }
+
+    function buildCardHTML(card, side) {
+      const design = getDesign(card.designId);
+      const st = card.style;
+      const scale = st.fontScale || 100;
+      const align = st.align || "left";
+      const bg = st.customBg || (side === "front" ? design.bg : design.backBg);
+      const textColor = side === "front" ? design.text : design.backText;
+      const nameColor = st.nameColor || (side === "front" ? design.accent : design.backText);
+      const borderColor = design.border;
+      const fontFamily = st.fontFamily || "'Hind Siliguri', 'Inter', sans-serif";
+      const avatarSize = st.photoSize || 56;
+      const radiusStyle = st.photoShape === "square" ? "10px" : "50%";
+
+      const showQR =
+        st.qrPlacement === "both" ||
+        (st.qrPlacement === "front" && side === "front") ||
+        (st.qrPlacement === "back" && side === "back");
+
+      if (side === "back") {
+        const backLogoSize = Math.min(72, avatarSize + 10);
+        let logoHtml = "";
+        if (card.logo) {
+          logoHtml = `<img src="${card.logo}" alt="Logo" style="width:${backLogoSize}px;height:${backLogoSize}px;object-fit:contain;border-radius:10px;" />`;
+        } else if (st.showMonogram !== false) {
+          logoHtml = `<div class="vc-monogram" style="width:${backLogoSize}px;height:${backLogoSize}px;border-radius:${radiusStyle};color:${design.accent};font-size:${Math.round(backLogoSize * 0.4)}px;">${escapeHtml(getInitials(card))}</div>`;
+        }
+
+        const primaryHeading = card.org || card.nameEn || card.nameBn || "SIMPLE VISITING CARD";
+        const headingSize = calcDynamicFontSize(primaryHeading, 19, scale, 13);
+        const subSize = calcDynamicFontSize(card.title || card.extra || "", 12, scale, 10);
+
+        return `
+          <div class="v-card vc-back" style="background:${bg};color:${textColor};border-color:${borderColor};font-family:${fontFamily};">
+            ${logoHtml}
+            <div style="font-size:${headingSize}px;font-weight:800;color:${design.accent};line-height:1.25;max-width:100%;">
+              ${escapeHtml(primaryHeading)}
+            </div>
+            ${card.org && (card.nameEn || card.nameBn) ? `<div style="font-size:${subSize}px;font-weight:600;opacity:0.9;">${escapeHtml(card.nameEn || card.nameBn)}</div>` : ""}
+            ${card.title ? `<div style="font-size:${subSize}px;opacity:0.88;">${escapeHtml(card.title)}</div>` : ""}
+            ${card.extra ? `<div style="font-size:${subSize}px;opacity:0.92;max-width:95%;line-height:1.35;">${escapeHtml(card.extra)}</div>` : ""}
+            ${card.website ? `<div style="font-size:${Math.max(10, subSize - 1)}px;font-weight:600;color:${design.accent};">${escapeHtml(card.website)}</div>` : ""}
+            ${showQR ? `<div class="vc-qr-box"><canvas class="card-qr-canvas" width="66" height="66"></canvas><span class="vc-qr-label">SCAN QR</span></div>` : ""}
+          </div>
+        `;
+      }
+
+      // FRONT SIDE
+      const enSize = calcDynamicFontSize(card.nameEn, 20, scale, 13);
+      const bnSize = calcDynamicFontSize(card.nameBn, 16, scale, 12);
+      const titleSize = calcDynamicFontSize(card.title, 12, scale, 10);
+      const orgSize = calcDynamicFontSize(card.org, 12, scale, 10);
+      const contactSize = Math.max(9.5, Math.round(11 * (scale / 100) * 10) / 10);
+
+      let avatarHtml = "";
+      if (card.photo) {
+        avatarHtml = `
+          <div class="vc-avatar-box">
+            <img src="${card.photo}" alt="Profile" class="vc-avatar-img" style="width:${avatarSize}px;height:${avatarSize}px;border-radius:${radiusStyle};color:${design.accent};" />
+          </div>`;
+      } else if (card.logo) {
+        avatarHtml = `
+          <div class="vc-avatar-box">
+            <img src="${card.logo}" alt="Logo" style="width:${avatarSize}px;height:${avatarSize}px;object-fit:contain;border-radius:8px;" />
+          </div>`;
+      } else if (st.showMonogram !== false) {
+        avatarHtml = `
+          <div class="vc-avatar-box">
+            <div class="vc-monogram" style="width:${avatarSize}px;height:${avatarSize}px;border-radius:${radiusStyle};color:${design.accent};font-size:${Math.round(avatarSize * 0.42)}px;">
+              ${escapeHtml(getInitials(card))}
+            </div>
+          </div>`;
+      }
+
+      const contactItems = [];
+      if (card.phone) contactItems.push({ icon: SVG_ICONS.phone, val: card.phone });
+      if (card.whatsapp) contactItems.push({ icon: SVG_ICONS.whatsapp, val: "WhatsApp: " + card.whatsapp });
+      if (card.email) contactItems.push({ icon: SVG_ICONS.email, val: card.email });
+      if (card.website) contactItems.push({ icon: SVG_ICONS.website, val: card.website });
+      if (card.address) contactItems.push({ icon: SVG_ICONS.address, val: card.address });
+      if (card.facebook) contactItems.push({ icon: SVG_ICONS.facebook, val: card.facebook });
+      if (card.extra) contactItems.push({ icon: "", val: card.extra });
+
+      const contactsHtml = contactItems
+        .map(
+          item => `
+          <div class="vc-contact-row" style="font-size:${contactSize}px;color:${design.muted};">
+            ${st.showIcons !== false && item.icon ? `<span class="vc-contact-icon" style="color:${design.accent};">${item.icon}</span>` : ""}
+            <span>${escapeHtml(item.val)}</span>
+          </div>`
+        )
+        .join("");
+
+      return `
+        <div class="v-card" style="background:${bg};color:${textColor};border-color:${borderColor};font-family:${fontFamily};">
+          <div class="vc-top align-${align}">
+            <div class="vc-identity-block">
+              ${card.nameEn ? `<div class="vc-name-en" style="font-size:${enSize}px;color:${nameColor};">${escapeHtml(card.nameEn)}</div>` : ""}
+              ${card.nameBn ? `<div class="vc-name-bn" style="font-size:${bnSize}px;color:${textColor};">${escapeHtml(card.nameBn)}</div>` : ""}
+              ${card.title ? `<div class="vc-title" style="font-size:${titleSize}px;color:${design.muted};">${escapeHtml(card.title)}</div>` : ""}
+              ${card.org ? `<div class="vc-org" style="font-size:${orgSize}px;color:${design.accent};">${escapeHtml(card.org)}</div>` : ""}
+            </div>
+            ${avatarHtml}
+          </div>
+
+          <div class="vc-divider" style="background:${design.accent};"></div>
+
+          <div class="vc-bottom">
+            <div class="vc-contacts align-${align}">
+              ${contactsHtml}
+            </div>
+            ${showQR ? `<div class="vc-qr-box"><canvas class="card-qr-canvas" width="64" height="64"></canvas><span class="vc-qr-label">SCAN</span></div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCardStage(containerEl, card, sideMode) {
+      if (!containerEl) return;
+      let html = "";
+      if (sideMode === "front" || sideMode === "both") {
+        html += `<div class="card-wrapper"><div class="card-side-tag">Front Side (3.5 × 2 in)</div>${buildCardHTML(card, "front")}</div>`;
+      }
+      if (sideMode === "back" || sideMode === "both") {
+        html += `<div class="card-wrapper"><div class="card-side-tag">Back Side (3.5 × 2 in)</div>${buildCardHTML(card, "back")}</div>`;
+      }
+      containerEl.innerHTML = html;
+
+      // Render real scannable QR codes onto every card QR canvas
+      const payload = computeQRPayload(card);
+      containerEl.querySelectorAll(".card-qr-canvas").forEach(cvs => {
+        MiniQR.drawToCanvas(cvs, payload, "#0f172a", "#ffffff");
+      });
+    }
+
+    function renderAllPreviews() {
+      renderCardStage(document.getElementById("editorPreviewStage"), state.currentCard, state.previewSide);
+      renderCardStage(document.getElementById("homeCardPreviewStage"), state.currentCard, "both");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       7. FORM & STYLE SYNCING
+       ========================================================================= */
+    function updateCardField(field, value) {
+      state.currentCard[field] = value;
+      state.currentCard.updatedAt = new Date().toISOString();
+      persistState();
+      renderAllPreviews();
+    }
+
+    function updateCardStyle(prop, value) {
+      state.currentCard.style[prop] = value;
+      state.currentCard.updatedAt = new Date().toISOString();
+      persistState();
+      renderAllPreviews();
+    }
+
+    function syncFormWithCurrentCard() {
+      const c = state.currentCard;
+      document.getElementById("inpNameEn").value = c.nameEn || "";
+      document.getElementById("inpNameBn").value = c.nameBn || "";
+      document.getElementById("inpTitle").value = c.title || "";
+      document.getElementById("inpOrg").value = c.org || "";
+      document.getElementById("inpPhone").value = c.phone || "";
+      document.getElementById("inpWhatsapp").value = c.whatsapp || "";
+      document.getElementById("inpEmail").value = c.email || "";
+      document.getElementById("inpWebsite").value = c.website || "";
+      document.getElementById("inpAddress").value = c.address || "";
+      document.getElementById("inpFacebook").value = c.facebook || "";
+      document.getElementById("inpExtra").value = c.extra || "";
+
+      document.getElementById("inpPhotoSize").value = c.style.photoSize || 56;
+      document.getElementById("lblPhotoSize").textContent = c.style.photoSize || 56;
+      document.getElementById("inpFontScale").value = c.style.fontScale || 100;
+      document.getElementById("lblFontScale").textContent = c.style.fontScale || 100;
+      document.getElementById("inpFontFamily").value = c.style.fontFamily || "'Hind Siliguri', 'Inter', sans-serif";
+      document.getElementById("inpCardQrPlacement").value = c.style.qrPlacement || "front";
+      document.getElementById("inpCardQrType").value = c.style.qrType || "auto";
+
+      renderDesignGrid();
+    }
+
+    function renderDesignGrid() {
+      const grid = document.getElementById("designSelectorGrid");
+      grid.innerHTML = CARD_DESIGNS.map(d => `
+        <button type="button" class="design-item ${state.currentCard.designId === d.id ? "selected" : ""}" onclick="selectDesign('${d.id}')">
+          <div class="design-swatch" style="background:${d.swatch};"></div>
+          <div class="design-name">${d.name}</div>
+        </button>
+      `).join("");
+    }
+
+    function selectDesign(designId) {
+      state.currentCard.designId = designId;
+      state.currentCard.style.customBg = "";
+      state.currentCard.style.nameColor = "";
+      persistState();
+      renderDesignGrid();
+      renderAllPreviews();
+      showToast("ডিজাইন পরিবর্তন করা হয়েছে!");
+    }
+
+    function handleImageUpload(event, target) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          // Compress safely to max 300px so LocalStorage stays lightweight
+          const maxDim = 300;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL("image/png");
+          state.currentCard[target] = dataUrl;
+          persistState();
+          renderAllPreviews();
+          showToast(target === "photo" ? "ছবি আপলোড সফল!" : "লোগো আপলোড সফল!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeMedia(target) {
+      state.currentCard[target] = "";
+      persistState();
+      renderAllPreviews();
+      showToast(target === "photo" ? "ছবি মুছে ফেলা হয়েছে।" : "লোগো মুছে ফেলা হয়েছে।");
+    }
+
+    function loadSampleSalman() {
+      const id = state.currentCard.id;
+      state.currentCard = createDefaultSalmanCard();
+      state.currentCard.id = id;
+      syncFormWithCurrentCard();
+      persistState();
+      renderAllPreviews();
+      showToast("Salman Farshi-এর নমুনা তথ্য বসানো হয়েছে।");
+    }
+
+    function startNewCard() {
+      const blank = createDefaultSalmanCard();
+      blank.id = "card_" + Date.now();
+      blank.nameEn = "";
+      blank.nameBn = "";
+      blank.title = "";
+      blank.website = "";
+      blank.address = "";
+      state.currentCard = blank;
+      switchView("editor");
+      setEditorTab("info");
+      showToast("নতুন ফাঁকা কার্ড প্রস্তুত!");
+    }
+
+    /* =========================================================================
+       8. HIGH-RES 300 DPI (1050 x 600 PX) OFFLINE CANVAS EXPORT (PNG / JPG / PDF)
+       ========================================================================= */
+    function loadImageAsync(src) {
+      return new Promise(resolve => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      if (!text) return [];
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const test = current ? current + " " + word : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          // Break ultra-long URLs/tokens safely
+          if (ctx.measureText(word).width > maxWidth) {
+            let chunk = "";
+            for (const ch of word) {
+              if (ctx.measureText(chunk + ch).width <= maxWidth) chunk += ch;
+              else { lines.push(chunk); chunk = ch; }
+            }
+            current = chunk;
+          } else {
+            current = word;
+          }
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    async function renderCardTo300DPICanvas(card, side) {
+      const W = 1050; // 3.5 inches * 300 DPI
+      const H = 600;  // 2.0 inches * 300 DPI
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const design = getDesign(card.designId);
+      const st = card.style;
+      const scale = (st.fontScale || 100) / 100;
+      const bg = st.customBg || (side === "front" ? design.bg : design.backBg);
+      const textColor = side === "front" ? design.text : design.backText;
+      const nameColor = st.nameColor || (side === "front" ? design.accent : design.backText);
+      const fontName = "Hind Siliguri, Inter, sans-serif";
+
+      // Background & Border
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = design.border;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, W - 8, H - 8);
+
+      const showQR =
+        st.qrPlacement === "both" ||
+        (st.qrPlacement === "front" && side === "front") ||
+        (st.qrPlacement === "back" && side === "back");
+
+      let qrCanvas = null;
+      if (showQR) {
+        qrCanvas = document.createElement("canvas");
+        qrCanvas.width = 160;
+        qrCanvas.height = 160;
+        MiniQR.drawToCanvas(qrCanvas, computeQRPayload(card), "#0f172a", "#ffffff");
+      }
+
+      const photoImg = await loadImageAsync(card.photo);
+      const logoImg = await loadImageAsync(card.logo);
+
+      if (side === "back") {
+        ctx.textAlign = "center";
+        let curY = 110;
+
+        if (logoImg) {
+          ctx.drawImage(logoImg, W / 2 - 65, curY, 130, 130);
+          curY += 160;
+        } else if (st.showMonogram !== false) {
+          ctx.strokeStyle = design.accent;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          if (st.photoShape === "square") ctx.rect(W / 2 - 55, curY, 110, 110);
+          else ctx.arc(W / 2, curY + 55, 55, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = design.accent;
+          ctx.font = `800 44px Inter, sans-serif`;
+          ctx.fillText(getInitials(card), W / 2, curY + 70);
+          curY += 145;
+        }
+
+        const heading = card.org || card.nameEn || card.nameBn || "SIMPLE VISITING CARD";
+        const hSize = Math.round(44 * scale);
+        ctx.fillStyle = design.accent;
+        ctx.font = `800 ${hSize}px ${fontName}`;
+        const hLines = wrapCanvasLines(ctx, heading, W - 120);
+        hLines.forEach(line => {
+          ctx.fillText(line, W / 2, curY);
+          curY += hSize + 10;
+        });
+
+        ctx.fillStyle = textColor;
+        const subSize = Math.round(28 * scale);
+        ctx.font = `600 ${subSize}px ${fontName}`;
+        if (card.title) {
+          ctx.fillText(card.title, W / 2, curY);
+          curY += subSize + 12;
+        }
+        if (card.extra) {
+          const exLines = wrapCanvasLines(ctx, card.extra, W - 140);
+          exLines.slice(0, 3).forEach(line => {
+            ctx.fillText(line, W / 2, curY);
+            curY += subSize + 8;
+          });
+        }
+        if (card.website) {
+          ctx.fillStyle = design.accent;
+          ctx.font = `700 ${Math.round(25 * scale)}px ${fontName}`;
+          ctx.fillText(card.website, W / 2, Math.min(H - 42, curY + 10));
+        }
+        if (qrCanvas && !card.extra) {
+          ctx.drawImage(qrCanvas, W - 210, H - 210, 150, 150);
+        }
+        return canvas;
+      }
+
+      // FRONT SIDE 300 DPI LAYOUT
+      const pad = 54;
+      const avatarBoxSize = Math.round((st.photoSize || 56) * 2.2);
+      const hasVisual = Boolean(photoImg || logoImg || st.showMonogram !== false);
+      const headerMaxW = hasVisual ? W - pad * 2 - avatarBoxSize - 30 : W - pad * 2;
+
+      if (hasVisual) {
+        const ax = W - pad - avatarBoxSize;
+        const ay = pad;
+        ctx.save();
+        if (st.photoShape !== "square") {
+          ctx.beginPath();
+          ctx.arc(ax + avatarBoxSize / 2, ay + avatarBoxSize / 2, avatarBoxSize / 2, 0, Math.PI * 2);
+          ctx.clip();
+        }
+        if (photoImg) {
+          ctx.drawImage(photoImg, ax, ay, avatarBoxSize, avatarBoxSize);
+        } else if (logoImg) {
+          ctx.drawImage(logoImg, ax, ay, avatarBoxSize, avatarBoxSize);
+        } else {
+          ctx.fillStyle = bg;
+          ctx.fillRect(ax, ay, avatarBoxSize, avatarBoxSize);
+          ctx.fillStyle = design.accent;
+          ctx.font = `800 ${Math.round(avatarBoxSize * 0.42)}px Inter, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText(getInitials(card), ax + avatarBoxSize / 2, ay + avatarBoxSize * 0.65);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = design.accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        if (st.photoShape === "square") ctx.strokeRect(ax, ay, avatarBoxSize, avatarBoxSize);
+        else {
+          ctx.arc(ax + avatarBoxSize / 2, ay + avatarBoxSize / 2, avatarBoxSize / 2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      ctx.textAlign = "left";
+      let y = pad + 42;
+
+      if (card.nameEn) {
+        const fSize = Math.round(calcDynamicFontSize(card.nameEn, 46, st.fontScale || 100, 30));
+        ctx.fillStyle = nameColor;
+        ctx.font = `800 ${fSize}px ${fontName}`;
+        const lines = wrapCanvasLines(ctx, card.nameEn, headerMaxW);
+        lines.forEach(l => {
+          ctx.fillText(l, pad, y);
+          y += fSize + 8;
+        });
+      }
+
+      if (card.nameBn) {
+        const fSize = Math.round(calcDynamicFontSize(card.nameBn, 36, st.fontScale || 100, 26));
+        ctx.fillStyle = textColor;
+        ctx.font = `700 ${fSize}px ${fontName}`;
+        const lines = wrapCanvasLines(ctx, card.nameBn, headerMaxW);
+        lines.forEach(l => {
+          ctx.fillText(l, pad, y);
+          y += fSize + 8;
+        });
+      }
+
+      if (card.title) {
+        const fSize = Math.round(26 * scale);
+        ctx.fillStyle = design.muted;
+        ctx.font = `600 ${fSize}px ${fontName}`;
+        const lines = wrapCanvasLines(ctx, card.title, headerMaxW);
+        lines.forEach(l => {
+          ctx.fillText(l, pad, y);
+          y += fSize + 8;
+        });
+      }
+
+      if (card.org) {
+        const fSize = Math.round(26 * scale);
+        ctx.fillStyle = design.accent;
+        ctx.font = `700 ${fSize}px ${fontName}`;
+        ctx.fillText(card.org, pad, y);
+        y += fSize + 10;
+      }
+
+      // Divider
+      const divY = Math.max(y + 8, 265);
+      ctx.fillStyle = design.accent;
+      ctx.fillRect(pad, divY, W - pad * 2, 4);
+
+      // QR Code on Bottom Right
+      const qrSize = 155;
+      if (qrCanvas) {
+        const qx = W - pad - qrSize - 10;
+        const qy = H - pad - qrSize - 10;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(qx - 8, qy - 8, qrSize + 16, qrSize + 16);
+        ctx.drawImage(qrCanvas, qx, qy, qrSize, qrSize);
+      }
+
+      // Contacts on Bottom Left
+      const contactMaxW = qrCanvas ? W - pad * 2 - qrSize - 40 : W - pad * 2;
+      const rows = [
+        card.phone ? "Tel: " + card.phone : "",
+        card.whatsapp ? "WhatsApp: " + card.whatsapp : "",
+        card.email ? "Email: " + card.email : "",
+        card.website ? card.website : "",
+        card.address ? card.address : "",
+        card.facebook ? "FB: " + card.facebook : "",
+        card.extra ? card.extra : ""
+      ].filter(Boolean);
+
+      const cSize = Math.round(24 * scale);
+      ctx.fillStyle = design.muted;
+      ctx.font = `600 ${cSize}px ${fontName}`;
+      let cy = divY + 42;
+      for (const r of rows) {
+        const lines = wrapCanvasLines(ctx, r, contactMaxW);
+        for (const l of lines) {
+          if (cy > H - 28) break;
+          ctx.fillText(l, pad, cy);
+          cy += cSize + 10;
+        }
+      }
+
+      return canvas;
+    }
+
+    async function exportCard(format, side) {
+      showToast("300 DPI ফাইল তৈরি হচ্ছে...");
+      const baseName = (state.currentCard.nameEn || state.currentCard.nameBn || "visiting-card")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+
+      if (format === "png" || format === "jpg") {
+        const cvs = await renderCardTo300DPICanvas(state.currentCard, side);
+        const mime = format === "png" ? "image/png" : "image/jpeg";
+        const url = cvs.toDataURL(mime, 0.96);
+        triggerDownload(url, `${baseName}-${side}-300dpi.${format}`);
+        showToast(`✅ ${side.toUpperCase()} ${format.toUpperCase()} ডাউনলোড সম্পন্ন!`);
+        return;
+      }
+
+      if (format === "pdf") {
+        const sides = side === "both" ? ["front", "back"] : [side];
+        const jpegs = [];
+        for (const s of sides) {
+          const cvs = await renderCardTo300DPICanvas(state.currentCard, s);
+          jpegs.push(cvs.toDataURL("image/jpeg", 0.95));
+        }
+        const pdfBlob = buildCardPDFBlob(jpegs);
+        const url = URL.createObjectURL(pdfBlob);
+        triggerDownload(url, `${baseName}-${side}-3.5x2in.pdf`);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast("✅ আসল 3.5 × 2 inch মাপে PDF ডাউনলোড সম্পন্ন!");
+      }
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function printCards() {
+      const printArea = document.getElementById("printArea");
+      printArea.innerHTML = `
+        <div class="print-card-box">${buildCardHTML(state.currentCard, "front")}</div>
+        <div class="print-card-box">${buildCardHTML(state.currentCard, "back")}</div>
+      `;
+      const payload = computeQRPayload(state.currentCard);
+      printArea.querySelectorAll(".card-qr-canvas").forEach(cvs => {
+        MiniQR.drawToCanvas(cvs, payload, "#0f172a", "#ffffff");
+      });
+      printArea.classList.remove("hidden");
+      window.print();
+      printArea.classList.add("hidden");
+    }
+
+    /* =========================================================================
+       9. SAVE, EDIT, DUPLICATE, DELETE, BACKUP & RESTORE
+       ========================================================================= */
+    function saveCurrentCard() {
+      const copy = JSON.parse(JSON.stringify(state.currentCard));
+      copy.updatedAt = new Date().toISOString();
+      const idx = state.savedCards.findIndex(c => c.id === copy.id);
+      if (idx >= 0) {
+        state.savedCards[idx] = copy;
+      } else {
+        state.savedCards.unshift(copy);
+      }
+      persistState();
+      showToast("✅ কার্ড সফলভাবে সংরক্ষণ করা হয়েছে!");
+    }
+
+    function renderSavedCards() {
+      const grid = document.getElementById("savedCardsGrid");
+      if (!state.savedCards.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">কোনো সংরক্ষিত কার্ড নেই।</p>`;
+        return;
+      }
+      grid.innerHTML = state.savedCards
+        .map(c => {
+          const design = getDesign(c.designId);
+          return `
+            <div class="saved-card-box">
+              <div>
+                <div style="font-size:1.05rem;font-weight:700;color:var(--text-main);">
+                  ${escapeHtml(c.nameEn || c.nameBn || "Untitled Card")}
+                </div>
+                ${c.nameBn && c.nameEn ? `<div style="font-size:0.9rem;color:var(--text-muted);">${escapeHtml(c.nameBn)}</div>` : ""}
+                <div style="font-size:0.85rem;color:var(--primary);font-weight:600;margin-top:2px;">
+                  ${escapeHtml(c.title || "No Title")} • ${design.name}
+                </div>
+                ${c.website ? `<div style="font-size:0.82rem;color:var(--text-muted);word-break:break-all;">${escapeHtml(c.website)}</div>` : ""}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="editSavedCard('${c.id}')">✏️ Edit</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="duplicateSavedCard('${c.id}')">📋 Duplicate</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedCard('${c.id}')">🗑️ Delete</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function editSavedCard(id) {
+      const found = state.savedCards.find(c => c.id === id);
+      if (!found) return;
+      state.currentCard = JSON.parse(JSON.stringify(found));
+      persistState();
+      switchView("editor");
+      showToast("কার্ড এডিটরের জন্য লোড করা হয়েছে।");
+    }
+
+    function duplicateSavedCard(id) {
+      const found = state.savedCards.find(c => c.id === id);
+      if (!found) return;
+      const dup = JSON.parse(JSON.stringify(found));
+      dup.id = "card_" + Date.now();
+      dup.nameEn = (dup.nameEn || "Card") + " (Copy)";
+      dup.updatedAt = new Date().toISOString();
+      state.savedCards.unshift(dup);
+      persistState();
+      renderSavedCards();
+      showToast("📋 কার্ড ডুপ্লিকেট করা হয়েছে!");
+    }
+
+    function deleteSavedCard(id) {
+      state.savedCards = state.savedCards.filter(c => c.id !== id);
+      persistState();
+      renderSavedCards();
+      showToast("🗑️ কার্ড মুছে ফেলা হয়েছে।");
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, `visiting-card-backup-${new Date().toISOString().slice(0, 10)}.json`);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("✅ Backup JSON ডাউনলোড সম্পন্ন!");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.currentCard) {
+            state = { ...state, ...imported };
+            persistState();
+            applySettingsToHeader();
+            renderAllPreviews();
+            renderSavedCards();
+            showToast("✅ Backup সফলভাবে Restore হয়েছে!");
+          } else {
+            showToast("⚠️ সঠিক Backup ফাইল নয়।");
+          }
+        } catch (err) {
+          showToast("⚠️ ফাইল পড়তে সমস্যা হয়েছে।");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       10. STANDALONE QR CODE GENERATOR VIEW
+       ========================================================================= */
+    function syncQrGeneratorInputs() {
+      const type = document.getElementById("qrGenType").value;
+      const box = document.getElementById("qrFieldsContainer");
+      const c = state.currentCard;
+
+      if (type === "website") {
+        box.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">ওয়েবসাইট লিংক (URL)</label>
+            <input type="text" id="qrValUrl" class="form-input" value="${escapeHtml(c.website || "https://salmanfarshi1630.github.io/")}" oninput="renderStandaloneQR()" />
+          </div>`;
+      } else if (type === "phone") {
+        box.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">ফোন নম্বর (Phone Number)</label>
+            <input type="text" id="qrValPhone" class="form-input" value="${escapeHtml(c.phone || "+880")}" oninput="renderStandaloneQR()" />
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label">নাম (Name)</label>
+              <input type="text" id="qrValName" class="form-input" value="${escapeHtml(c.nameEn || "Salman Farshi")}" oninput="renderStandaloneQR()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">পরিচয় / পদবি</label>
+              <input type="text" id="qrValTitle" class="form-input" value="${escapeHtml(c.title || "Alim Student | Hafiz-e-Quran")}" oninput="renderStandaloneQR()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ফোন নম্বর</label>
+              <input type="text" id="qrValPhone" class="form-input" value="${escapeHtml(c.phone || "")}" oninput="renderStandaloneQR()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ওয়েবসাইট</label>
+              <input type="text" id="qrValUrl" class="form-input" value="${escapeHtml(c.website || "https://salmanfarshi1630.github.io/")}" oninput="renderStandaloneQR()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ইমেইল</label>
+              <input type="text" id="qrValEmail" class="form-input" value="${escapeHtml(c.email || "")}" oninput="renderStandaloneQR()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ঠিকানা / দেশ</label>
+              <input type="text" id="qrValAddr" class="form-input" value="${escapeHtml(c.address || "Bangladesh")}" oninput="renderStandaloneQR()" />
+            </div>
+          </div>`;
+      }
+      renderStandaloneQR();
+    }
+
+    function getStandaloneQrPayload() {
+      const type = document.getElementById("qrGenType").value;
+      if (type === "website") {
+        return (document.getElementById("qrValUrl")?.value || "https://salmanfarshi1630.github.io/").trim();
+      }
+      if (type === "phone") {
+        const ph = (document.getElementById("qrValPhone")?.value || "").trim();
+        return "tel:" + ph;
+      }
+      const name = (document.getElementById("qrValName")?.value || "").trim();
+      const title = (document.getElementById("qrValTitle")?.value || "").trim();
+      const phone = (document.getElementById("qrValPhone")?.value || "").trim();
+      const url = (document.getElementById("qrValUrl")?.value || "").trim();
+      const email = (document.getElementById("qrValEmail")?.value || "").trim();
+      const addr = (document.getElementById("qrValAddr")?.value || "").trim();
+
+      if (type === "contact") {
+        return [name, title, phone ? "Tel: " + phone : "", email, url, addr].filter(Boolean).join(" | ");
+      }
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${name || "Contact"}`,
+        title ? `TITLE:${title}` : "",
+        phone ? `TEL:${phone}` : "",
+        email ? `EMAIL:${email}` : "",
+        url ? `URL:${url}` : "",
+        addr ? `ADR:;;${addr};;;;` : "",
+        "END:VCARD"
+      ].filter(Boolean).join("\n");
+    }
+
+    function renderStandaloneQR() {
+      const cvs = document.getElementById("standaloneQrCanvas");
+      if (!cvs) return;
+      const fg = document.getElementById("qrFgColor").value;
+      const bg = document.getElementById("qrBgColor").value;
+      const payload = getStandaloneQrPayload();
+      MiniQR.drawToCanvas(cvs, payload, fg, bg);
+      document.getElementById("qrPayloadPreview").textContent = payload;
+    }
+
+    function fillQrFromActiveCard() {
+      syncQrGeneratorInputs();
+      showToast("বর্তমান কার্ডের তথ্য QR জেনারেটরে আনা হয়েছে!");
+    }
+
+    function downloadStandaloneQR() {
+      const cvs = document.getElementById("standaloneQrCanvas");
+      triggerDownload(cvs.toDataURL("image/png"), "qrcode-visiting-card.png");
+      showToast("✅ QR Code PNG ডাউনলোড হয়েছে!");
+    }
+
+    /* =========================================================================
+       11. NOTES, REPORTS, PROFILE, SETTINGS & SHARE
+       ========================================================================= */
+    function addNote() {
+      const title = document.getElementById("noteTitleInput").value.trim();
+      const body = document.getElementById("noteBodyInput").value.trim();
+      if (!title && !body) {
+        showToast("⚠️ অনুগ্রহ করে নোটের শিরোনাম বা বিবরণ লিখুন।");
+        return;
+      }
+      state.notes.unshift({
+        id: "note_" + Date.now(),
+        title: title || "শিরোনামহীন নোট",
+        body,
+        createdAt: new Date().toLocaleDateString("bn-BD")
+      });
+      document.getElementById("noteTitleInput").value = "";
+      document.getElementById("noteBodyInput").value = "";
+      persistState();
+      renderNotes();
+      showToast("✅ নোট সংরক্ষিত হয়েছে!");
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      persistState();
+      renderNotes();
+      showToast("🗑️ নোট মুছে ফেলা হয়েছে।");
+    }
+
+    function renderNotes() {
+      const q = (document.getElementById("noteSearchInput")?.value || "").toLowerCase();
+      const list = document.getElementById("notesListContainer");
+      const filtered = state.notes.filter(
+        n => n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--text-muted);">কোনো নোট পাওয়া যায়নি।</p>`;
+        return;
+      }
+      list.innerHTML = filtered
+        .map(
+          n => `
+          <div class="saved-card-box">
+            <div>
+              <div style="font-weight:700;font-size:1rem;">${escapeHtml(n.title)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">তারিখ: ${escapeHtml(n.createdAt)}</div>
+              <div style="font-size:0.9rem;white-space:pre-wrap;word-break:break-word;">${escapeHtml(n.body)}</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteNote('${n.id}')">🗑️ মুছুন</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderReports() {
+      const totalCards = state.savedCards.length;
+      const totalNotes = state.notes.length;
+      const totalCustomBtns = state.settings.customButtons.length;
+      const usedBytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
+      const usedKB = (usedBytes / 1024).toFixed(1);
+
+      document.getElementById("reportsStatsGrid").innerHTML = `
+        <div class="dash-card"><div class="dash-icon">🪪</div><div class="dash-card-title">${totalCards} টি</div><div class="dash-card-desc">মোট সংরক্ষিত ভিজিটিং কার্ড</div></div>
+        <div class="dash-card"><div class="dash-icon">🎨</div><div class="dash-card-title">${CARD_DESIGNS.length} টি</div><div class="dash-card-desc">মোট উপলব্ধ কার্ড ডিজাইন</div></div>
+        <div class="dash-card"><div class="dash-icon">📝</div><div class="dash-card-title">${totalNotes} টি</div><div class="dash-card-desc">মোট সংরক্ষিত নোট</div></div>
+        <div class="dash-card"><div class="dash-icon">💾</div><div class="dash-card-title">${usedKB} KB</div><div class="dash-card-desc">LocalStorage ব্যবহৃত মেমোরি</div></div>
+      `;
+
+      const activeDesign = getDesign(state.currentCard.designId);
+      document.getElementById("reportsDetailsBox").innerHTML = `
+        <div><strong>বর্তমান সক্রিয় কার্ড:</strong> ${escapeHtml(state.currentCard.nameEn || state.currentCard.nameBn || "Untitled")}</div>
+        <div><strong>নির্বাচিত ডিজাইন:</strong> ${activeDesign.name}</div>
+        <div><strong>কাস্টম বাটন সংখ্যা:</strong> ${totalCustomBtns} টি</div>
+        <div><strong>স্ট্যান্ডার্ড প্রিন্ট মাপ:</strong> 3.5 × 2 inches (1050 × 600 px @ 300 DPI)</div>
+      `;
+    }
+
+    function loadProfileToUI() {
+      const p = state.profile;
+      document.getElementById("profNameEn").value = p.nameEn || "";
+      document.getElementById("profNameBn").value = p.nameBn || "";
+      document.getElementById("profTitle").value = p.title || "";
+      document.getElementById("profOrg").value = p.org || "";
+      document.getElementById("profPhone").value = p.phone || "";
+      document.getElementById("profWhatsapp").value = p.whatsapp || "";
+      document.getElementById("profEmail").value = p.email || "";
+      document.getElementById("profWebsite").value = p.website || "";
+      document.getElementById("profAddress").value = p.address || "";
+      document.getElementById("profFacebook").value = p.facebook || "";
+    }
+
+    function saveProfile() {
+      state.profile = {
+        nameEn: document.getElementById("profNameEn").value.trim(),
+        nameBn: document.getElementById("profNameBn").value.trim(),
+        title: document.getElementById("profTitle").value.trim(),
+        org: document.getElementById("profOrg").value.trim(),
+        phone: document.getElementById("profPhone").value.trim(),
+        whatsapp: document.getElementById("profWhatsapp").value.trim(),
+        email: document.getElementById("profEmail").value.trim(),
+        website: document.getElementById("profWebsite").value.trim(),
+        address: document.getElementById("profAddress").value.trim(),
+        facebook: document.getElementById("profFacebook").value.trim()
+      };
+      persistState();
+      showToast("✅ প্রোফাইল সংরক্ষণ করা হয়েছে!");
+    }
+
+    function applyProfileToCard() {
+      saveProfile();
+      Object.assign(state.currentCard, state.profile);
+      persistState();
+      switchView("editor");
+      showToast("✨ প্রোফাইলের তথ্য কার্ডে বসানো হয়েছে!");
+    }
+
+    function loadSettingsToUI() {
+      document.getElementById("setUrgentEnabled").checked = Boolean(state.settings.urgentEnabled);
+      document.getElementById("setUrgentText").value = state.settings.urgentText || "";
+      renderSettingsCustomButtons();
+    }
+
+    function saveSettingsFromUI() {
+      state.settings.urgentEnabled = document.getElementById("setUrgentEnabled").checked;
+      state.settings.urgentText = document.getElementById("setUrgentText").value;
+      persistState();
+      applySettingsToHeader();
+    }
+
+    function applySettingsToHeader() {
+      const container = document.getElementById("urgentNoticeContainer");
+      const textEl = document.getElementById("urgentNoticeText");
+      if (state.settings.urgentEnabled && state.settings.urgentText.trim()) {
+        container.classList.remove("hidden");
+        textEl.textContent = state.settings.urgentText;
+      } else {
+        container.classList.add("hidden");
+      }
+
+      const cbSec = document.getElementById("customButtonsSection");
+      const cbList = document.getElementById("customButtonsList");
+      const btns = state.settings.customButtons || [];
+      if (btns.length > 0) {
+        cbSec.classList.remove("hidden");
+        cbList.innerHTML = btns
+          .map(
+            b => `<a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHtml(b.label)}</a>`
+          )
+          .join("");
+      } else {
+        cbSec.classList.add("hidden");
+      }
+    }
+
+    function addCustomButton() {
+      const label = document.getElementById("customBtnLabel").value.trim();
+      let url = document.getElementById("customBtnUrl").value.trim();
+      if (!label || !url) {
+        showToast("⚠️ বাটনের নাম ও লিংক উভয়ই দিন।");
+        return;
+      }
+      if (!/^https?:\/\//i.test(url) && !/^tel:/i.test(url) && !/^mailto:/i.test(url)) {
+        url = "https://" + url;
+      }
+      state.settings.customButtons.push({
+        id: "cb_" + Date.now(),
+        label,
+        url
+      });
+      document.getElementById("customBtnLabel").value = "";
+      document.getElementById("customBtnUrl").value = "";
+      persistState();
+      applySettingsToHeader();
+      renderSettingsCustomButtons();
+      showToast("✅ নতুন Custom Button যুক্ত হয়েছে!");
+    }
+
+    function removeCustomButton(id) {
+      state.settings.customButtons = state.settings.customButtons.filter(b => b.id !== id);
+      persistState();
+      applySettingsToHeader();
+      renderSettingsCustomButtons();
+      showToast("🗑️ Custom Button মুছে ফেলা হয়েছে।");
+    }
+
+    function renderSettingsCustomButtons() {
+      const box = document.getElementById("settingsCustomBtnList");
+      const btns = state.settings.customButtons || [];
+      if (!btns.length) {
+        box.innerHTML = `<span style="font-size:0.86rem;color:var(--text-muted);">কোনো কাস্টম বাটন যুক্ত করা হয়নি।</span>`;
+        return;
+      }
+      box.innerHTML = btns
+        .map(
+          b => `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+            <div>
+              <strong>${escapeHtml(b.label)}</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted);word-break:break-all;">${escapeHtml(b.url)}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeCustomButton('${b.id}')">মুছুন</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function resetToFactorySample() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.currentCard = createDefaultSalmanCard();
+      state.savedCards = [JSON.parse(JSON.stringify(state.currentCard))];
+      persistState();
+      applySettingsToHeader();
+      syncFormWithCurrentCard();
+      renderAllPreviews();
+      showToast("🔄 ডিফল্ট নমুনা কার্ডে রিসেট করা হয়েছে।");
+    }
+
+    function shareAppOrCard() {
+      const c = state.currentCard;
+      const summary = [
+        c.nameEn,
+        c.nameBn,
+        c.title,
+        c.org,
+        c.phone,
+        c.website || "https://salmanfarshi1630.github.io/"
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      if (navigator.share) {
+        navigator
+          .share({
+            title: "SIMPLE VISITING CARD MAKER",
+            text: summary,
+            url: c.website || "https://salmanfarshi1630.github.io/"
+          })
+          .catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = summary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("📋 কার্ডের তথ্য ক্লিপবোর্ডে কপি হয়েছে!");
+      }
+    }
+
+    /* =========================================================================
+       12. INITIALIZATION
+       ========================================================================= */
+    function initPickers() {
+      const emojiBox = document.getElementById("emojiPickerList");
+      emojiBox.innerHTML = EMOJIS.map(
+        em => `<button type="button" class="chip-btn" onclick="appendEmoji('${em}')">${em}</button>`
+      ).join("");
+
+      const iconBox = document.getElementById("iconLibraryPreview");
+      iconBox.innerHTML = Object.entries(SVG_ICONS)
+        .map(
+          ([key, svg]) =>
+            `<span class="chip-btn" style="cursor:default;color:var(--primary);">${svg}<span style="font-size:0.78rem;text-transform:capitalize;">${key}</span></span>`
+        )
+        .join("");
+    }
+
+    function appendEmoji(em) {
+      const el = document.getElementById("inpExtra");
+      el.value = (el.value ? el.value + " " : "") + em;
+      updateCardField("extra", el.value);
+      showToast(`${em} যুক্ত করা হয়েছে!`);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      initPickers();
+      applySettingsToHeader();
+      syncFormWithCurrentCard();
+      setPreviewSide("both");
+      renderAllPreviews();
+      document.getElementById("savedCountBadge").textContent = state.savedCards.length;
+    });
+  </script>
+</body>
+</html>
